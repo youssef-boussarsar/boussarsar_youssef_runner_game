@@ -8,7 +8,7 @@ Projet réalisé dans le cadre du module **Développement Web — Projet Front-E
 
 ## Lien vers la page GitHub Pages (rendu final)
 
-- **Rendu final en ligne :** [https://github.com/youssef-boussarsar/boussarsar_youssef_runner_game.git](https://github.com/youssef-boussarsar/boussarsar_youssef_runner_game.git)
+- **Rendu final en ligne :** [https://youssef-boussarsar.github.io/boussarsar_youssef_runner_game/](https://youssef-boussarsar.github.io/boussarsar_youssef_runner_game/)
 - **Dépôt GitHub :** [https://github.com/youssef-boussarsar/boussarsar_youssef_runner_game](https://github.com/youssef-boussarsar/boussarsar_youssef_runner_game)
 
 ---
