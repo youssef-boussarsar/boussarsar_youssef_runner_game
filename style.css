@@ -167,3 +167,75 @@ body {
   background: #7dd3fc;
   transform: translateY(-2px);
 }
+/* --- Commit 3: Player & Ground Animations --- */
+
+/* Moving ground stripe effect when running */
+.ground.running {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #0f172a 0px,
+    #0f172a 24px,
+    #1e293b 24px,
+    #1e293b 48px
+  );
+  background-size: 48px 100%;
+  animation: ground-scroll 0.25s linear infinite;
+}
+
+@keyframes ground-scroll {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -48px;
+  }
+}
+
+/* Subtle running bounce */
+.player {
+  transition: height 0.1s ease, width 0.1s ease;
+}
+
+.player.running:not(.jump):not(.ducking) {
+  animation: run-bob 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes run-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+/* Jump state */
+.player.jump {
+  animation: player-jump 0.6s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes player-jump {
+  0% {
+    bottom: 40px;
+  }
+  45% {
+    bottom: 175px;
+  }
+  55% {
+    bottom: 175px;
+  }
+  100% {
+    bottom: 40px;
+  }
+}
+
+/* Duck state */
+.player.ducking {
+  height: 32px;
+  width: 54px;
+}
+
+.player.ducking::after {
+  top: 7px;
+  right: 6px;
+}
