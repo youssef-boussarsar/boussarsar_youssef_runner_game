@@ -239,3 +239,62 @@ body {
   top: 7px;
   right: 6px;
 }
+/* --- Commit 4: Obstacles & Collision States --- */
+
+.obstacle {
+  position: absolute;
+  left: 100%;
+  animation: obstacle-move 1.8s linear forwards;
+}
+
+@keyframes obstacle-move {
+  from {
+    left: 100%;
+  }
+  to {
+    left: -70px;
+  }
+}
+
+/* Ground obstacle: player must jump */
+.obstacle-ground {
+  bottom: 40px;
+  width: 32px;
+  height: 46px;
+  background: #f43f5e;
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.55);
+}
+
+/* Aerial obstacle: player must duck (passes above ducking height, hits standing height) */
+.obstacle-air {
+  bottom: 82px;
+  width: 48px;
+  height: 26px;
+  background: #f59e0b;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+}
+
+.obstacle-air::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 12px;
+  height: 8px;
+  background: #0f172a;
+  border-radius: 4px;
+}
+
+/* Freeze all animations on collision */
+.game-area.paused .ground,
+.game-area.paused .player,
+.game-area.paused .obstacle {
+  animation-play-state: paused;
+}
+
+.player.hit {
+  background: #f43f5e;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.8);
+}
