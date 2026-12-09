@@ -268,21 +268,20 @@ body {
 
 /* Aerial obstacle: player must duck (passes above ducking height, hits standing height) */
 .obstacle-air {
-  top: 0;
-  bottom: 80px;
-  width: 44px;
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.35) 0%, #f59e0b 100%);
-  border-bottom: 3px solid #fde68a;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+ bottom: 80px;
+  width: 48px;
+  height: 135px;
+  background: #f59e0b;
+  border-radius: 10px;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
 }
 
 .obstacle-air::before {
- content: "";
+content: "";
   position: absolute;
-  bottom: 10px;
-  left: 8px;
-  width: 12px;
+  bottom: 12px;
+  left: 10px;
+  width: 14px;
   height: 8px;
   background: #0f172a;
   border-radius: 4px;
