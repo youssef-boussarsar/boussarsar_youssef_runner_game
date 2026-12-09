@@ -298,3 +298,10 @@ body {
   background: #f43f5e;
   box-shadow: 0 0 20px rgba(244, 63, 94, 0.8);
 }
+/* --- Commit 5: Score Milestone Feedback --- */
+
+.score-box.milestone {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}

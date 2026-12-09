@@ -6,19 +6,65 @@ const startScreen = document.getElementById("start-screen");
 const gameOverScreen = document.getElementById("game-over-screen");
 const startBtn = document.getElementById("start-btn");
 const restartBtn = document.getElementById("restart-btn");
+const scoreEl = document.getElementById("score");
+const highScoreEl = document.getElementById("high-score");
+const finalScoreEl = document.getElementById("final-score");
+const scoreBox = scoreEl.closest(".score-box");
+
+const STORAGE_KEY = "neon_runner_high_score";
 
 let isRunning = false;
 let isGameOver = false;
 let isJumping = false;
 let isDucking = false;
+let score = 0;
+let highScore = Number(localStorage.getItem(STORAGE_KEY)) || 0;
+let lastMilestone = 0;
+let gameOverTime = 0;
+
+let scoreInterval = null;
 let spawnTimeout = null;
 let collisionLoopId = null;
+
+// Display saved high score on initial load
+highScoreEl.textContent = formatScore(highScore);
+
+function formatScore(value) {
+  return String(value).padStart(4, "0");
+}
+
+function updateScoreDisplay() {
+  scoreEl.textContent = formatScore(score);
+
+  if (score > highScore) {
+    highScore = score;
+    highScoreEl.textContent = formatScore(highScore);
+  }
+
+  // Visual flash every 100 points
+  const currentMilestone = Math.floor(score / 100);
+  if (currentMilestone > lastMilestone) {
+    lastMilestone = currentMilestone;
+    scoreBox.classList.add("milestone");
+    setTimeout(() => scoreBox.classList.remove("milestone"), 400);
+  }
+}
+
+function getObstacleDuration() {
+  // Starts at 1.8s and speeds up by 0.1s every 100 points (minimum 0.95s)
+  const level = Math.floor(score / 100);
+  return Math.max(0.95, 1.8 - level * 0.1);
+}
 
 function startGame() {
   if (isRunning) return;
 
   isRunning = true;
   isGameOver = false;
+  score = 0;
+  lastMilestone = 0;
+  updateScoreDisplay();
+
   startScreen.classList.add("hidden");
   gameOverScreen.classList.add("hidden");
   gameArea.classList.remove("paused");
@@ -26,11 +72,19 @@ function startGame() {
   player.classList.add("running");
   ground.classList.add("running");
 
+  // Distance-based score tick
+  scoreInterval = setInterval(() => {
+    if (!isRunning || isGameOver) return;
+    score += 1;
+    updateScoreDisplay();
+  }, 100);
+
   scheduleNextObstacle();
   collisionLoopId = requestAnimationFrame(checkCollisions);
 }
 
 function resetGame() {
+  clearInterval(scoreInterval);
   clearTimeout(spawnTimeout);
   cancelAnimationFrame(collisionLoopId);
 
@@ -82,13 +136,19 @@ function spawnObstacle() {
 
   const obstacle = document.createElement("div");
   const isAerial = Math.random() < 0.42;
+  const duration = getObstacleDuration();
 
   obstacle.classList.add("obstacle", isAerial ? "obstacle-air" : "obstacle-ground");
+  obstacle.style.animationDuration = `${duration.toFixed(2)}s`;
   obstaclesContainer.appendChild(obstacle);
 
   obstacle.addEventListener(
     "animationend",
     () => {
+      if (isRunning && !isGameOver) {
+        score += 10; // Bonus for successfully dodging an obstacle
+        updateScoreDisplay();
+      }
       obstacle.remove();
     },
     { once: true }
@@ -98,7 +158,11 @@ function spawnObstacle() {
 }
 
 function scheduleNextObstacle() {
-  const delay = Math.floor(Math.random() * 900) + 1200; // 1.2s to 2.1s
+  const speedRatio = getObstacleDuration() / 1.8;
+  const minDelay = Math.max(850, Math.floor(1200 * speedRatio));
+  const randomRange = Math.floor(850 * speedRatio);
+  const delay = Math.floor(Math.random() * randomRange) + minDelay;
+
   spawnTimeout = setTimeout(spawnObstacle, delay);
 }
 
@@ -106,7 +170,7 @@ function checkCollisions() {
   if (!isRunning || isGameOver) return;
 
   const playerRect = player.getBoundingClientRect();
-  const pad = 5; // Forgiving hitbox margin in pixels
+  const pad = 5;
   const obstacles = obstaclesContainer.querySelectorAll(".obstacle");
 
   for (const obstacle of obstacles) {
@@ -130,9 +194,14 @@ function checkCollisions() {
 function handleGameOver() {
   isGameOver = true;
   isRunning = false;
+  gameOverTime = Date.now();
 
+  clearInterval(scoreInterval);
   clearTimeout(spawnTimeout);
   cancelAnimationFrame(collisionLoopId);
+
+  localStorage.setItem(STORAGE_KEY, String(highScore));
+  finalScoreEl.textContent = score;
 
   gameArea.classList.add("paused");
   player.classList.add("hit");
@@ -153,6 +222,8 @@ document.addEventListener("keydown", (event) => {
       startGame();
     } else if (isRunning) {
       jump();
+    } else if (isGameOver && event.code === "Space" && Date.now() - gameOverTime > 350) {
+      resetGame();
     }
   }
 
