@@ -7,9 +7,43 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main id="app">
-    <h1>Runner Game</h1>
-    <p>Initialisation du projet...</p>
+  <main class="wrapper">
+    <header class="hud">
+      <div class="title-block">
+        <h1>NEON RUNNER</h1>
+        <p class="controls-hint">Espace / ↑ : Sauter &nbsp;|&nbsp; ↓ : S'accroupir</p>
+      </div>
+      <div class="scores">
+        <div class="score-box">
+          <span class="label">SCORE</span>
+          <span id="score">0000</span>
+        </div>
+        <div class="score-box">
+          <span class="label">RECORD</span>
+          <span id="high-score">0000</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="game-area" class="game-area" aria-label="Zone de jeu">
+      <div id="player" class="player" aria-label="Personnage"></div>
+      <div id="obstacles-container" class="obstacles-container"></div>
+      <div class="ground"></div>
+
+      <!-- Start Overlay -->
+      <div id="start-screen" class="overlay">
+        <h2>Prêt à courir ?</h2>
+        <p>Évitez les obstacles au sol et dans les airs.</p>
+        <button id="start-btn" class="btn">Démarrer</button>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="game-over-screen" class="overlay hidden">
+        <h2>Game Over</h2>
+        <p>Votre score : <strong id="final-score">0</strong></p>
+        <button id="restart-btn" class="btn">Rejouer</button>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
