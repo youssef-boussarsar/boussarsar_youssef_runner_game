@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Runner Game - Projet Front-End</title>
+  <title>Neon Runner - Projet Front-End</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -26,6 +26,7 @@
     </header>
 
     <section id="game-area" class="game-area" aria-label="Zone de jeu">
+      <div class="bg-grid" aria-hidden="true"></div>
       <div id="player" class="player" aria-label="Personnage"></div>
       <div id="obstacles-container" class="obstacles-container"></div>
       <div class="ground"></div>
@@ -33,7 +34,7 @@
       <!-- Start Overlay -->
       <div id="start-screen" class="overlay">
         <h2>Prêt à courir ?</h2>
-        <p>Évitez les obstacles au sol et dans les airs.</p>
+        <p>Sautez par-dessus les blocs rouges et accroupissez-vous sous les drones.</p>
         <button id="start-btn" class="btn">Démarrer</button>
       </div>
 
@@ -44,6 +45,10 @@
         <button id="restart-btn" class="btn">Rejouer</button>
       </div>
     </section>
+
+    <footer class="footer">
+      <p>Projet Front-End — Développement Web (AU 2026/2027) • Youssef Boussarsar</p>
+    </footer>
   </main>
 
   <script src="script.js"></script>
